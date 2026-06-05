@@ -92,4 +92,12 @@ describe('EmptyState', () => {
       ).toHaveLength(1);
     });
   });
+
+  test('exposes accessible status role with aria-label', () => {
+    render(
+      <EmptyState tableName={WelcomeTable.Dashboards} tab={TableTab.Mine} />,
+    );
+    const status = screen.getByRole('status');
+    expect(status).toHaveAttribute('aria-label', 'Nothing here yet');
+  });
 });
