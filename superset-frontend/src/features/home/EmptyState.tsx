@@ -107,13 +107,11 @@ export default function EmptyState({ tableName, tab }: EmptyStateProps) {
   const image =
     tab === TableTab.Favorite ? 'star-circle.svg' : ICONS[tableName];
 
+  const description = t('Nothing here yet');
+
   return (
-    <EmptyContainer>
-      <EmptyStateComponent
-        image={image}
-        size="large"
-        description={t('Nothing here yet')}
-      >
+    <EmptyContainer role="status" aria-label={description}>
+      <EmptyStateComponent image={image} size="large" description={description}>
         {getActionButton()}
       </EmptyStateComponent>
     </EmptyContainer>

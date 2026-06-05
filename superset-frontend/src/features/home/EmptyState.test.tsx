@@ -73,6 +73,9 @@ describe('EmptyState', () => {
         container.querySelector('.ant-empty-description'),
       ).toHaveTextContent('Nothing here yet');
       expect(screen.getAllByRole('button')).toHaveLength(1);
+
+      const status = screen.getByRole('status');
+      expect(status).toHaveAccessibleName('Nothing here yet');
     });
   });
 
@@ -90,6 +93,9 @@ describe('EmptyState', () => {
       expect(
         container.querySelector('.ant-empty-image')?.children,
       ).toHaveLength(1);
+
+      const status = screen.getByRole('status');
+      expect(status).toHaveAccessibleName('Nothing here yet');
     });
   });
 });
