@@ -108,7 +108,7 @@ export default function EmptyState({ tableName, tab }: EmptyStateProps) {
     tab === TableTab.Favorite ? 'star-circle.svg' : ICONS[tableName];
 
   return (
-    <EmptyContainer>
+    <EmptyContainer role="status">
       <EmptyStateComponent
         image={image}
         size="large"

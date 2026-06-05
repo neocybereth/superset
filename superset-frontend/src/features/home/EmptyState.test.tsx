@@ -68,6 +68,7 @@ describe('EmptyState', () => {
     test(`renders an ${variant.tab} ${variant.tableName} empty state`, () => {
       const { container } = render(<EmptyState {...variant} />);
 
+      expect(screen.getByRole('status')).toBeInTheDocument();
       // Select the first description node
       expect(
         container.querySelector('.ant-empty-description'),
@@ -80,6 +81,7 @@ describe('EmptyState', () => {
     test(`renders a ${recent.tab} ${recent.tableName} empty state`, () => {
       const { container } = render(<EmptyState {...recent} />);
 
+      expect(screen.getByRole('status')).toBeInTheDocument();
       // Select the first description node
       // Check the correct text is displayed
       expect(
