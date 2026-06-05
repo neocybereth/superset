@@ -87,6 +87,21 @@ const renderModal = (
     <Wrapper dataset={dataset} onHide={onHide} onDuplicate={onDuplicate} />,
   );
 
+test('duplicate button is disabled on initial render with empty name', async () => {
+  const onHide = jest.fn();
+  const onDuplicate = jest.fn();
+
+  renderModal(mockDataset, onHide, onDuplicate);
+
+  const duplicateButton = await screen.findByRole('button', {
+    name: /duplicate/i,
+  });
+  expect(duplicateButton).toBeDisabled();
+
+  const input = screen.getByTestId('duplicate-modal-input');
+  expect(input).toHaveValue('');
+});
+
 test('modal opens when dataset is provided', async () => {
   const onHide = jest.fn();
   const onDuplicate = jest.fn();
