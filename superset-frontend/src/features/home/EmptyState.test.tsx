@@ -73,6 +73,7 @@ describe('EmptyState', () => {
         container.querySelector('.ant-empty-description'),
       ).toHaveTextContent('Nothing here yet');
       expect(screen.getAllByRole('button')).toHaveLength(1);
+      expect(screen.getByRole('status')).toBeInTheDocument();
     });
   });
 
@@ -90,6 +91,8 @@ describe('EmptyState', () => {
       expect(
         container.querySelector('.ant-empty-image')?.children,
       ).toHaveLength(1);
+
+      expect(screen.getByRole('status')).toBeInTheDocument();
     });
   });
 });
