@@ -87,6 +87,18 @@ const renderModal = (
     <Wrapper dataset={dataset} onHide={onHide} onDuplicate={onDuplicate} />,
   );
 
+test('duplicate button is disabled on initial render with empty name', async () => {
+  const onHide = jest.fn();
+  const onDuplicate = jest.fn();
+
+  renderModal(mockDataset, onHide, onDuplicate);
+
+  const duplicateButton = await screen.findByRole('button', {
+    name: /duplicate/i,
+  });
+  expect(duplicateButton).toBeDisabled();
+});
+
 test('modal opens when dataset is provided', async () => {
   const onHide = jest.fn();
   const onDuplicate = jest.fn();
@@ -249,6 +261,38 @@ test('cancel button clears input and closes modal', async () => {
 
   const reopenedInput = await screen.findByTestId('duplicate-modal-input');
   expect(reopenedInput).toHaveValue('');
+});
+
+test('duplicate button is disabled when modal reopens with a new dataset', async () => {
+  const onHide = jest.fn();
+  const onDuplicate = jest.fn();
+
+  const { rerender } = renderModal(mockDataset, onHide, onDuplicate);
+
+  const input = await screen.findByTestId('duplicate-modal-input');
+
+  // Type a name so button becomes enabled
+  await userEvent.type(input, 'some_name');
+  const duplicateButton = screen.getByRole('button', { name: /duplicate/i });
+  expect(duplicateButton).toBeEnabled();
+
+  // Switch to a different dataset (simulates closing and reopening)
+  const newDataset: VirtualDatasetFixture = {
+    ...mockDataset,
+    id: 2,
+    table_name: 'different_dataset',
+  };
+
+  rerender(
+    <Wrapper dataset={newDataset} onHide={onHide} onDuplicate={onDuplicate} />,
+  );
+
+  // Button should be disabled again since name resets to ''
+  await waitFor(() => {
+    expect(
+      screen.getByRole('button', { name: /duplicate/i }),
+    ).toBeDisabled();
+  });
 });
 
 test('input field clears when new dataset is provided', async () => {
